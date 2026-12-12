@@ -1,0 +1,41 @@
+{
+	"Name": "LocalLoadoutSaver",
+	"Description": "Merkt sich Pilot-/Titan-Loadouts pro Account (UID) fuer Spieler, die per 'connect' ohne Masterserver-Auth (ns_auth_allow_insecure 1) joinen. Ist der Mod auch beim Gast installiert, werden beim Joinen die Loadouts seines echten Accounts uebernommen.",
+	"Version": "1.0.0",
+	"LoadPriority": 2,
+	"RequiredOnClient": false,
+	"ConVars": [
+		{
+			"Name": "ns_loadoutsaver_mode",
+			"DefaultValue": "1",
+			"HelpString": "Host: 0 = aus, 1 = Loadouts aller Gaeste speichern und beim Joinen wiederherstellen, 2 = nur wiederherstellen, wenn die Spielerdaten frisch sind (xp == 0)"
+		},
+		{
+			"Name": "ns_loadoutsaver_interval",
+			"DefaultValue": "3",
+			"HelpString": "Host: Sekunden zwischen den Pruefungen auf geaenderte Loadouts"
+		},
+		{
+			"Name": "ns_loadoutsaver_accept_account",
+			"DefaultValue": "1",
+			"HelpString": "Host: 1 = von Gaesten geschickte Account-Loadouts uebernehmen (wenn sie sich seit dem letzten Mal geaendert haben)"
+		},
+		{
+			"Name": "ns_loadoutsaver_export",
+			"DefaultValue": "1",
+			"HelpString": "Eigener Account: 1 = eigene Loadouts im Hauptmenue exportieren, damit sie beim Joinen an den Host geschickt werden"
+		}
+	],
+	"Scripts": [
+		{
+			"Path": "local_loadout_saver.nut",
+			"RunOn": "( SERVER || CLIENT ) && MP",
+			"ServerCallback": {
+				"After": "LocalLoadoutSaver_Init"
+			},
+			"ClientCallback": {
+				"After": "LocalLoadoutSaver_Init"
+			}
+		}
+	]
+}
